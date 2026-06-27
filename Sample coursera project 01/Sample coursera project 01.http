@@ -1,0 +1,6 @@
+@Sample_coursera_project_01_HostAddress = http://localhost:5191
+
+GET {{Sample_coursera_project_01_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
