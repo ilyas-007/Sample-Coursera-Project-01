@@ -1,10 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Sample_Coursera_Project_01.Models;
 using Sample_Coursera_Project_01.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Sample_Coursera_Project_01.Controllers
 {
     [ApiController]
+    [Authorize]
+
     [Route("api/[controller]")]
     public class UsersController : ControllerBase
     {
@@ -32,6 +35,7 @@ namespace Sample_Coursera_Project_01.Controllers
             return Ok(user);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public IActionResult AddUser(User user)
         {
